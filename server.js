@@ -135,10 +135,12 @@ function validateReservation(b, content) {
   return { r, errors };
 }
 function validateContact(b) {
-  const r = { name: str(b.name, 100), email: str(b.email, 200), period: str(b.period, 20), subject: str(b.subject, 200), message: str(b.message, 5000) };
+  const r = { name: str(b.name, 100), email: str(b.email, 200), period: str(b.period, 20), phone: str(b.phone, 30), message: str(b.message, 5000) };
   const errors = {};
   if (!r.name) errors.name = 'お名前を入力してください';
   if (!EMAIL_RE.test(r.email)) errors.email = 'メールアドレスの形式をご確認ください';
+  if (!r.phone) errors.phone = '電話番号を入力してください';
+  else if (!/^[0-9\-]{10,14}$/.test(r.phone)) errors.phone = '電話番号の形式をご確認ください（例：090-1234-5678）';
   if (!r.message) errors.message = 'お問い合わせ内容を入力してください';
   if (b.agree !== true) errors.agree = '内容確認のチェックを入れてください';
   return { r, errors };

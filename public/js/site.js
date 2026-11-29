@@ -115,16 +115,16 @@
     const e = {};
     const need = type === 'reservation'
       ? ['start', 'end', 'bike', 'period', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone']
-      : ['name', 'email', 'message'];
-    const lab = type === 'reservation' ? LABELS : { name: 'お名前', email: 'メールアドレス', message: 'お問い合わせ内容' };
+      : ['name', 'email', 'phone', 'message'];
+    const lab = type === 'reservation' ? LABELS : { name: 'お名前', email: 'メールアドレス', phone: '電話番号', message: 'お問い合わせ内容' };
     need.forEach(k => { if (!String(d[k] || '').trim()) e[k] = `${lab[k]}を入力してください`; });
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) e.email = 'メールアドレスの形式をご確認ください';
     if (type === 'reservation') {
       if (d.email && d.emailConfirm !== d.email) e.emailConfirm = 'メールアドレスが一致しません';
       if (d.zip && !/^\d{3}-?\d{4}$/.test(d.zip.trim())) e.zip = '郵便番号は7桁の数字で入力してください';
-      if (d.phone && !/^[0-9\-]{10,14}$/.test(d.phone.trim())) e.phone = '電話番号の形式をご確認ください（例：090-1234-5678）';
       if (d.start && d.end && d.end < d.start) e.end = '返却日は貸出日以降を指定してください';
     }
+    if (d.phone && !e.phone && !/^[0-9\-]{10,14}$/.test(d.phone.trim())) e.phone = '電話番号の形式をご確認ください（例：090-1234-5678）';
     if (!d.agree) e.agree = type === 'reservation' ? '貸渡約款・個人情報保護方針への同意が必要です' : '内容確認のチェックを入れてください';
     return e;
   }

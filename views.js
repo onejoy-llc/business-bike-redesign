@@ -633,12 +633,12 @@ exports.contact = c => {
           <legend><span>Form</span>お問い合わせフォーム</legend>
           ${field('お名前', 'name', text('name', 'autocomplete="name" required'), { req: true })}
           ${field('メールアドレス', 'email', '<input type="email" name="email" id="email" autocomplete="email" required>', { req: true })}
+          ${field('電話番号', 'phone', '<input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678" required>', { req: true })}
           <div class="f" data-field="period">
             <p class="f__label">レンタル期間<i>任意</i></p>
             <div class="seg seg--period">${(((c.reservation || {}).periods) || []).map((v, i) => `<label><input type="radio" name="period" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('')}</div>
             <p class="f__err" aria-live="polite"></p>
           </div>
-          ${field('題名', 'subject', text('subject'))}
           ${field('お問い合わせ内容', 'message', '<textarea name="message" id="message" rows="7" required></textarea>', { req: true })}
         </fieldset>
         <div class="agree" data-field="agree">

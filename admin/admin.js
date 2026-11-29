@@ -323,7 +323,7 @@
     reservations: [['createdAt', '受付日時'], ['status', '状況'], ['start', '貸出日'], ['end', '返却日'], ['bike', '車種'], ['period', 'レンタル期間'], ['quantity', '台数'], ['accessory', '付属品'],
       ['name', '会社名・お名前'], ['kana', 'フリガナ'], ['zip', '郵便番号'], ['pref', '都道府県'], ['city', '市区町村'], ['street', '番地'], ['email', 'メール'], ['phone', '携帯電話'],
       ['deliveryZip', '納車先 郵便番号'], ['deliveryPref', '納車先 都道府県'], ['deliveryCity', '納車先 市区町村'], ['deliveryStreet', '納車先 番地'], ['note', '備考'], ['memo', '社内メモ']],
-    contacts: [['createdAt', '受付日時'], ['status', '状況'], ['name', 'お名前'], ['email', 'メール'], ['period', 'レンタル期間'], ['subject', '題名'], ['message', 'お問い合わせ内容'], ['memo', '社内メモ']]
+    contacts: [['createdAt', '受付日時'], ['status', '状況'], ['name', 'お名前'], ['email', 'メール'], ['period', 'レンタル期間'], ['phone', '電話番号'], ['subject', '題名（旧フォーム）'], ['message', 'お問い合わせ内容'], ['memo', '社内メモ']]
   };
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   const filters = { reservations: { q: '', st: '' }, contacts: { q: '', st: '' } };
@@ -331,10 +331,10 @@
   function recordTable(type, list) {
     const head = type === 'reservations'
       ? '<tr><th>受付日時</th><th>状況</th><th>お名前</th><th class="hide-sp">車種</th><th class="hide-sp">貸出日</th></tr>'
-      : '<tr><th>受付日時</th><th>状況</th><th>お名前</th><th class="hide-sp">題名</th></tr>';
+      : '<tr><th>受付日時</th><th>状況</th><th>お名前</th><th class="hide-sp">電話番号</th></tr>';
     const rows = list.map(r => type === 'reservations'
       ? `<tr data-open="${type}:${r.id}" class="${r.status === '新規' ? 'is-new' : ''}"><td class="num">${fmtDate(r.createdAt)}</td><td><span class="st st--${esc(r.status)}">${esc(r.status)}</span></td><td>${esc(r.name)}</td><td class="hide-sp">${esc(r.bike)}（${esc(r.quantity)}）</td><td class="hide-sp num">${esc(r.start)}</td></tr>`
-      : `<tr data-open="${type}:${r.id}" class="${r.status === '新規' ? 'is-new' : ''}"><td class="num">${fmtDate(r.createdAt)}</td><td><span class="st st--${esc(r.status)}">${esc(r.status)}</span></td><td>${esc(r.name)}</td><td class="hide-sp">${esc(r.subject || String(r.message || '').slice(0, 30))}</td></tr>`).join('');
+      : `<tr data-open="${type}:${r.id}" class="${r.status === '新規' ? 'is-new' : ''}"><td class="num">${fmtDate(r.createdAt)}</td><td><span class="st st--${esc(r.status)}">${esc(r.status)}</span></td><td>${esc(r.name)}</td><td class="hide-sp">${esc(r.phone || r.subject || String(r.message || '').slice(0, 30))}</td></tr>`).join('');
     return `<table class="tbl"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
   }
 
