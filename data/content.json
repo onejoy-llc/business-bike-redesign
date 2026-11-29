@@ -6,13 +6,13 @@
     "title": "ビジネスバイクGOGO｜福岡のビジネスバイクレンタル",
     "description": "ビジネスバイクのレンタルならGOGOにおまかせ！用途に合わせたビジネスバイクをお選びください。福岡を中心に展開中です。ジャイロ・ギア・カブ等を取り扱っています。",
     "keywords": "ビジネスバイク,レンタル,福岡,宅配バイク,宅配",
-    "phone": "092-292-6664",
+    "phone": "090-4770-5050",
     "hours": "9:00〜17:00",
-    "zip": "812-0011",
-    "address": "福岡県福岡市博多区博多駅前1-24-16",
-    "area": "当社(博多区博多駅前)より20km圏内",
+    "zip": "812-0006",
+    "address": "福岡県福岡市博多区上牟田3丁目6-14 1F",
+    "area": "当社(博多区上牟田)より20km圏内",
     "notice": "",
-    "mapQuery": "福岡県福岡市博多区博多駅前1-24-16",
+    "mapQuery": "福岡県福岡市博多区上牟田3丁目6-14",
     "links": [
       {
         "label": "AtoZレンタカー",
@@ -40,7 +40,7 @@
       },
       {
         "value": "20km",
-        "label": "博多駅前の当社から使用可能エリア"
+        "label": "博多区上牟田の当社から使用可能エリア"
       },
       {
         "value": "無料",
@@ -171,10 +171,10 @@
     },
     {
       "slug": "scooter",
-      "name": "スクーター",
+      "name": "スクーター 50cc",
       "wheels": "2輪",
       "engine": "4サイクル",
-      "cc": "50〜125cc",
+      "cc": "50cc",
       "top": true,
       "image": "",
       "gallery": [],
@@ -185,15 +185,49 @@
           "daily": "9,000",
           "weekly": "11,550",
           "monthly": "29,700"
-        },
+        }
+      ]
+    },
+    {
+      "slug": "dio110",
+      "name": "ホンダDio110",
+      "wheels": "2輪",
+      "engine": "4サイクル",
+      "cc": "110cc",
+      "top": true,
+      "image": "/img/bikes/maker/dio110-01.jpg",
+      "gallery": [
+        "/img/bikes/maker/dio110-01.jpg",
+        "/img/bikes/maker/dio110-02.jpg",
+        "/img/bikes/maker/dio110-03.jpg"
+      ],
+      "description": "",
+      "variants": [
         {
-          "label": "スクーター 110cc",
+          "label": "ホンダDio110",
           "daily": "12,000",
           "weekly": "13,860",
           "monthly": "39,600"
-        },
+        }
+      ]
+    },
+    {
+      "slug": "pcx",
+      "name": "ホンダPCX",
+      "wheels": "2輪",
+      "engine": "4サイクル",
+      "cc": "125cc",
+      "top": true,
+      "image": "/img/bikes/maker/pcx-01.jpg",
+      "gallery": [
+        "/img/bikes/maker/pcx-01.jpg",
+        "/img/bikes/maker/pcx-02.jpg",
+        "/img/bikes/maker/pcx-03.jpg"
+      ],
+      "description": "",
+      "variants": [
         {
-          "label": "スクーター 125cc",
+          "label": "ホンダPCX",
           "daily": "15,000",
           "weekly": "17,710",
           "monthly": "49,500"
@@ -400,7 +434,7 @@
     {
       "title": "代車サポート",
       "items": [
-        "万一の事故や故障の場合でも仕事をストップさせないため、代車をご用意しております。092-292-6664までご連絡ください。"
+        "万一の事故や故障の場合でも仕事をストップさせないため、代車をご用意しております。090-4770-5050までご連絡ください。"
       ]
     },
     {
@@ -450,7 +484,7 @@
     },
     {
       "label": "所在地",
-      "value": "〒812-0011 福岡県福岡市博多区博多駅前1丁目24番12号"
+      "value": "〒812-0006 福岡県福岡市博多区上牟田3丁目6-14 1F"
     },
     {
       "label": "設立",
@@ -462,7 +496,7 @@
     },
     {
       "label": "電話",
-      "value": "0120-968-819（固定電話）\n092-292-6664（携帯電話・PHS）"
+      "value": "090-4770-5050"
     },
     {
       "label": "ファックス",
