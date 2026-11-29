@@ -86,9 +86,9 @@
         { t: 'check', key: 'top', label: 'トップページの車種一覧に表示する' },
         IMG('image', '一覧用の写真'),
         A('description', '紹介文（任意）', { rows: 3 }),
-        { t: 'sub', title: '料金', fields: [L('variants', '', [T('label', '料金表での表示名'), G(2, [T('daily', '日額（短期契約）', { hint: '数字とカンマ。空欄は「なし」' }), T('monthly', '月額（年間契約）', { hint: '例：33,000' })])], { title: x => `${x.label}　日額 ${x.daily || 'なし'} / 月額 ${x.monthly || 'なし'}`, make: () => ({ label: '', daily: '', monthly: '' }), addLabel: '料金プランを追加' })] },
+        { t: 'sub', title: '料金', fields: [L('variants', '', [T('label', '料金表での表示名'), G(3, [T('daily', '1日', { hint: '数字とカンマ。空欄は「なし」' }), T('weekly', '1週間', { hint: '例：11,550' }), T('monthly', '1ヶ月', { hint: '例：33,000' })])], { title: x => `${x.label}　1日 ${x.daily || 'なし'} / 1週間 ${x.weekly || 'なし'} / 1ヶ月 ${x.monthly || 'なし'}`, make: () => ({ label: '', daily: '', weekly: '', monthly: '' }), addLabel: '料金プランを追加' })] },
         { t: 'gallery', key: 'gallery', label: '詳細ページの写真', hint: '1枚目が最初に大きく表示されます。' }
-      ], { title: x => x.name, thumb: x => x.image, make: () => ({ slug: 'new-bike', name: '新しい車種', wheels: '2輪', engine: '4サイクル', cc: '50cc', top: true, image: '', gallery: [], description: '', variants: [{ label: '', daily: '', monthly: '' }] }), addLabel: '車種を追加' }),
+      ], { title: x => x.name, thumb: x => x.image, make: () => ({ slug: 'new-bike', name: '新しい車種', wheels: '2輪', engine: '4サイクル', cc: '50cc', top: true, image: '', gallery: [], description: '', variants: [{ label: '', daily: '', weekly: '', monthly: '' }] }), addLabel: '車種を追加' }),
       P('料金表ページの注記', [S('priceNotes', '', { addLabel: '注記を追加' })])
     ] },
     { id: 'howto', label: 'ご利用案内', group: 'サイト内容', sub: 'ご予約からレンタル開始までの流れ', fields: [

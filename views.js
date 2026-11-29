@@ -176,8 +176,8 @@ function bikeCard(b) {
       <p class="card__meta">${esc(b.wheels)}<i></i>${esc(b.engine)}<i></i>${esc(b.cc)}</p>
       <h3>${esc(b.name)}</h3>
       <dl class="card__price">
-        <div><dt>日額</dt><dd>${d ? `<span>¥</span>${d}` : '—'}</dd></div>
-        <div><dt>月額</dt><dd>${m ? `<span>¥</span>${m}` : '—'}</dd></div>
+        <div><dt>1日</dt><dd>${d ? `<span>¥</span>${d}` : '—'}</dd></div>
+        <div><dt>1ヶ月</dt><dd>${m ? `<span>¥</span>${m}` : '—'}</dd></div>
       </dl>
       <span class="card__go">${icon.arrow}</span>
     </div>
@@ -306,13 +306,14 @@ exports.price = c => {
   <div class="wrap">
     ${secHead('01', 'Price list', '車種と料金')}
     <div class="ptable" role="table" aria-label="車種と料金">
-      <div class="ptable__head" role="row"><span role="columnheader">車種</span><span role="columnheader">タイプ</span><span role="columnheader">エンジン</span><span role="columnheader">日額<small>短期契約</small></span><span role="columnheader">月額<small>年間契約</small></span></div>
+      <div class="ptable__head" role="row"><span role="columnheader">車種</span><span role="columnheader">タイプ</span><span role="columnheader">エンジン</span><span role="columnheader">1日</span><span role="columnheader">1週間</span><span role="columnheader">1ヶ月</span></div>
       ${rows.map(({ b, v }) => `<a class="ptable__row" role="row" href="/bikes/${esc(b.slug)}/">
         <span class="ptable__name" role="cell"><span class="ptable__thumb">${bikeImage(b)}</span><b>${esc(v.label)}</b></span>
         <span role="cell" data-l="タイプ">${esc(b.wheels)} / ${esc(b.cc)}</span>
         <span role="cell" data-l="エンジン">${esc(b.engine)}</span>
-        <span role="cell" class="ptable__yen" data-l="日額">${v.daily ? yen(v.daily) : 'なし'}</span>
-        <span role="cell" class="ptable__yen" data-l="月額">${v.monthly ? yen(v.monthly) : 'なし'}</span>
+        <span role="cell" class="ptable__yen" data-l="1日">${v.daily ? yen(v.daily) : 'なし'}</span>
+        <span role="cell" class="ptable__yen" data-l="1週間">${v.weekly ? yen(v.weekly) : 'なし'}</span>
+        <span role="cell" class="ptable__yen" data-l="1ヶ月">${v.monthly ? yen(v.monthly) : 'なし'}</span>
       </a>`).join('')}
     </div>
     <ul class="notes">${(c.priceNotes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>
@@ -344,8 +345,9 @@ exports.bike = (c, b) => {
       <div class="vprice">${(b.variants || []).map(v => `<div class="vprice__item">
         <p class="vprice__name">${esc(v.label)}</p>
         <dl>
-          <div><dt>日額<small>短期契約</small></dt><dd>${v.daily ? yen(v.daily) : 'なし'}</dd></div>
-          <div><dt>月額<small>年間契約</small></dt><dd>${v.monthly ? yen(v.monthly) : 'なし'}</dd></div>
+          <div><dt>1日</dt><dd>${v.daily ? yen(v.daily) : 'なし'}</dd></div>
+          <div><dt>1週間</dt><dd>${v.weekly ? yen(v.weekly) : 'なし'}</dd></div>
+          <div><dt>1ヶ月</dt><dd>${v.monthly ? yen(v.monthly) : 'なし'}</dd></div>
         </dl>
       </div>`).join('')}</div>
       <p class="tax">表示料金は税込です。BOX・出前機などの付属品は無料で貸出しております。</p>
@@ -505,7 +507,7 @@ exports.reservation = (c, q = {}) => {
           <div class="f" data-field="bike">
             <p class="f__label">ビジネスバイク<em>必須</em><a class="f__link" href="/price/" target="_blank">料金表を見る ↗</a></p>
             <div class="bikepick">${bikes.map(b => `<label class="bikepick__item">
-              <input type="radio" name="bike" value="${esc(b.name)}" data-slug="${esc(b.slug)}" data-img="${esc(b.image || '')}" data-daily="${esc(minPrice(b, 'daily'))}" data-monthly="${esc(minPrice(b, 'monthly'))}"${b.slug === pre.slug ? ' checked' : ''}>
+              <input type="radio" name="bike" value="${esc(b.name)}" data-slug="${esc(b.slug)}" data-img="${esc(b.image || '')}" data-daily="${esc(minPrice(b, 'daily'))}" data-weekly="${esc(minPrice(b, 'weekly'))}" data-monthly="${esc(minPrice(b, 'monthly'))}"${b.slug === pre.slug ? ' checked' : ''}>
               <span class="bikepick__img">${bikeImage(b)}</span>
               <span class="bikepick__name">${esc(b.name)}</span>
               <span class="bikepick__meta">${esc(b.wheels)} / ${esc(b.cc)}</span>
@@ -591,8 +593,9 @@ exports.reservation = (c, q = {}) => {
           <div class="sum__img" data-sum-img>${bikeImage(pre)}</div>
           <p class="sum__name" data-sum-name>${esc(pre.name)}</p>
           <dl class="sum__price">
-            <div><dt>日額</dt><dd data-sum-daily>${minPrice(pre, 'daily') ? '¥' + minPrice(pre, 'daily') : '—'}</dd></div>
-            <div><dt>月額</dt><dd data-sum-monthly>${minPrice(pre, 'monthly') ? '¥' + minPrice(pre, 'monthly') : '—'}</dd></div>
+            <div><dt>1日</dt><dd data-sum-daily>${minPrice(pre, 'daily') ? '¥' + minPrice(pre, 'daily') : '—'}</dd></div>
+            <div><dt>1週間</dt><dd data-sum-weekly>${minPrice(pre, 'weekly') ? '¥' + minPrice(pre, 'weekly') : '—'}</dd></div>
+            <div><dt>1ヶ月</dt><dd data-sum-monthly>${minPrice(pre, 'monthly') ? '¥' + minPrice(pre, 'monthly') : '—'}</dd></div>
           </dl>
           <p class="sum__note">税込・参考料金です。納車費用等は別途となります。</p>
         </div>

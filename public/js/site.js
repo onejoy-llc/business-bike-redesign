@@ -64,6 +64,7 @@
       if (!r) return;
       $('[data-sum-name]').textContent = r.value;
       $('[data-sum-daily]').textContent = r.dataset.daily ? '¥' + r.dataset.daily : '—';
+      $('[data-sum-weekly]').textContent = r.dataset.weekly ? '¥' + r.dataset.weekly : '—';
       $('[data-sum-monthly]').textContent = r.dataset.monthly ? '¥' + r.dataset.monthly : '—';
       const box = $('[data-sum-img]');
       box.innerHTML = r.dataset.img ? `<img src="${r.dataset.img}" alt="">` : '<div class="noimg"><span>画像準備中</span></div>';

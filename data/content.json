@@ -65,14 +65,10 @@
       ],
       "variants": [
         {
-          "label": "ジャイロキャノピー(4st)",
-          "daily": "11,000",
-          "monthly": "33,000"
-        },
-        {
-          "label": "ジャイロキャノピー(4st) ミニカー",
-          "daily": "14,300",
-          "monthly": "42,900"
+          "label": "ジャイロキャノピー（青ナンバー）",
+          "daily": "14,000",
+          "weekly": "15,400",
+          "monthly": "46,200"
         }
       ]
     },
@@ -90,14 +86,32 @@
       ],
       "variants": [
         {
-          "label": "ジャイロエックス(4st)",
-          "daily": "8,800",
-          "monthly": "26,400"
-        },
+          "label": "ジャイロエックス",
+          "daily": "13,000",
+          "weekly": "13,860",
+          "monthly": "42,900"
+        }
+      ]
+    },
+    {
+      "slug": "gyro-e",
+      "name": "ジャイロe:",
+      "wheels": "3輪",
+      "engine": "電動",
+      "cc": "原付一種",
+      "top": true,
+      "image": "/img/bikes/maker/gyro-e.jpg",
+      "gallery": [
+        "/img/bikes/maker/gyro-e.jpg",
+        "/img/bikes/maker/gyro-e-2.jpg"
+      ],
+      "description": "",
+      "variants": [
         {
-          "label": "ジャイロエックス(4st) ミニカー",
-          "daily": "9,900",
-          "monthly": "29,700"
+          "label": "ジャイロe:",
+          "daily": "18,000",
+          "weekly": "16,940",
+          "monthly": "59,400"
         }
       ]
     },
@@ -116,12 +130,14 @@
         {
           "label": "ジャイロアップ(2st)",
           "daily": "14,300",
-          "monthly": "42,900"
+          "monthly": "42,900",
+          "weekly": ""
         },
         {
           "label": "ジャイロアップ(2st) ミニカー",
           "daily": "15,400",
-          "monthly": "46,200"
+          "monthly": "46,200",
+          "weekly": ""
         }
       ]
     },
@@ -140,9 +156,47 @@
       ],
       "variants": [
         {
-          "label": "ヤマハギア(4st)",
-          "daily": "6,600",
-          "monthly": "19,800"
+          "label": "ヤマハギア",
+          "daily": "10,000",
+          "weekly": "11,550",
+          "monthly": "33,000"
+        },
+        {
+          "label": "ヤマハギア 屋根付き",
+          "daily": "12,000",
+          "weekly": "13,860",
+          "monthly": "39,600"
+        }
+      ]
+    },
+    {
+      "slug": "scooter",
+      "name": "スクーター",
+      "wheels": "2輪",
+      "engine": "4サイクル",
+      "cc": "50〜125cc",
+      "top": true,
+      "image": "",
+      "gallery": [],
+      "description": "",
+      "variants": [
+        {
+          "label": "スクーター 50cc",
+          "daily": "9,000",
+          "weekly": "11,550",
+          "monthly": "29,700"
+        },
+        {
+          "label": "スクーター 110cc",
+          "daily": "12,000",
+          "weekly": "13,860",
+          "monthly": "39,600"
+        },
+        {
+          "label": "スクーター 125cc",
+          "daily": "15,000",
+          "weekly": "17,710",
+          "monthly": "49,500"
         }
       ]
     },
@@ -159,9 +213,10 @@
       ],
       "variants": [
         {
-          "label": "ホンダカブ(4st)",
-          "daily": "6,600",
-          "monthly": "19,800"
+          "label": "ホンダスーパーカブ",
+          "daily": "11,000",
+          "weekly": "11,550",
+          "monthly": "33,000"
         }
       ]
     },
@@ -183,7 +238,8 @@
         {
           "label": "ホンダズーマー(4st)",
           "daily": "",
-          "monthly": "39,600"
+          "monthly": "39,600",
+          "weekly": ""
         }
       ]
     },
@@ -203,7 +259,8 @@
         {
           "label": "マジェスティ250cc(4st)",
           "daily": "16,500",
-          "monthly": "49,500"
+          "monthly": "49,500",
+          "weekly": ""
         }
       ]
     },
@@ -233,7 +290,8 @@
         {
           "label": "業務用電動アシスト3輪車",
           "daily": "33,000",
-          "monthly": "33,000"
+          "monthly": "33,000",
+          "weekly": ""
         }
       ]
     },
@@ -266,14 +324,15 @@
         {
           "label": "業務用2輪車",
           "daily": "1,100",
-          "monthly": "5,500"
+          "monthly": "5,500",
+          "weekly": ""
         }
       ]
     }
   ],
   "priceNotes": [
     "表示料金はすべて税込です。",
-    "日額料金は短期契約、月額料金は年間契約のみの料金です。",
+    "料金は1日・1週間・1ヶ月の3つのプランからお選びいただけます。",
     "BOX・出前機などの付属品は無料で貸出しております。",
     "納車費用・免責補償料については「サービス概要」をご覧ください。"
   ],

@@ -795,3 +795,33 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
   .gnav a { padding: 8px 7px; font-size: 13px; }
   .gnav ul a::after { left: 7px; right: 7px; }
 }
+
+/* 料金：1日・1週間・1ヶ月の3プラン */
+.ptable__head, .ptable__row { grid-template-columns: minmax(0, 3fr) 1fr 1fr 1.1fr 1.1fr 1.1fr; }
+.vprice dl, .sum__price { grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
+.vprice dd { font-size: 30px; }
+.sum__price dd { font-size: 21px; }
+@media (max-width: 1000px) {
+  .ptable__row { grid-template-columns: repeat(3, 1fr); }
+  .vprice dd { font-size: 25px; }
+}
+@media (min-width: 681px) and (max-width: 1000px) {
+  .ptable__head, .ptable__row { grid-template-columns: minmax(0, 2.4fr) .9fr .9fr 1fr 1fr 1fr; gap: 10px; }
+  .ptable__yen { font-size: 19px; }
+}
+@media (max-width: 680px) {
+  .ptable__row { grid-template-columns: repeat(3, 1fr); grid-template-areas: "name name name" "type type eng" "day week mon"; gap: 4px 12px; }
+  .ptable__row > :nth-child(4) { grid-area: day; }
+  .ptable__row > :nth-child(5) { grid-area: week; margin-top: 6px; }
+  .ptable__row > :nth-child(6) { grid-area: mon; margin-top: 6px; }
+  .ptable__row .ptable__yen { flex-direction: column; align-items: flex-start; gap: 0; font-size: 20px; }
+  .vprice dd { font-size: 22px; }
+}
+@media (min-width: 681px) and (max-width: 1000px) {
+  .ptable__thumb { display: none; }
+  .ptable__name b { font-size: 14px; line-height: 1.5; }
+}
+@media (max-width: 680px) {
+  .ptable__row { grid-template-areas: "name name name" "type type type" "eng eng eng" "day week mon"; }
+  .ptable__row .ptable__yen { margin-top: 8px; }
+}
