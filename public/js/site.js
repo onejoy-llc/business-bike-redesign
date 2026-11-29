@@ -70,6 +70,15 @@
       box.innerHTML = r.dataset.img ? `<img src="${r.dataset.img}" alt="">` : '<div class="noimg"><span>画像準備中</span></div>';
     };
     $$('input[name=bike]', rsvForm).forEach(r => r.addEventListener('change', upd));
+    // 選択中のレンタル期間の料金を強調
+    const PMAP = { '1日': 'daily', '1週間': 'weekly', '1ヶ月': 'monthly' };
+    const markPeriod = () => {
+      const p = $('input[name=period]:checked', rsvForm);
+      const key = p ? PMAP[p.value] : '';
+      $$('.sum__price > div').forEach(div => div.classList.toggle('is-on', !!key && !!$('[data-sum-' + key + ']', div)));
+    };
+    $$('input[name=period]', rsvForm).forEach(r => r.addEventListener('change', markPeriod));
+    markPeriod();
     // 車種ページから来た場合（?bike=slug）はその車種を選択
     const pre = new URLSearchParams(location.search).get('bike');
     const preInput = pre && $$('input[name=bike]', rsvForm).find(r => r.dataset.slug === pre);
@@ -81,7 +90,7 @@
 
   // ---------- フォーム共通 ----------
   const LABELS = {
-    start: '貸出日', end: '返却日', bike: 'ビジネスバイク', quantity: '台数', accessory: '付属品',
+    start: '貸出日', end: '返却日', bike: 'ビジネスバイク', period: 'レンタル期間', quantity: '台数', accessory: '付属品',
     name: '会社名もしくは個人名', kana: 'フリガナ', zip: '郵便番号', pref: '都道府県', city: '市区町村', street: '番地・建物名',
     email: 'メールアドレス', phone: '携帯電話番号',
     deliveryZip: '納車先 郵便番号', deliveryPref: '納車先 都道府県', deliveryCity: '納車先 市区町村', deliveryStreet: '納車先 番地・建物名',
@@ -105,7 +114,7 @@
   function validate(d, type) {
     const e = {};
     const need = type === 'reservation'
-      ? ['start', 'end', 'bike', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone']
+      ? ['start', 'end', 'bike', 'period', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone']
       : ['name', 'email', 'message'];
     const lab = type === 'reservation' ? LABELS : { name: 'お名前', email: 'メールアドレス', message: 'お問い合わせ内容' };
     need.forEach(k => { if (!String(d[k] || '').trim()) e[k] = `${lab[k]}を入力してください`; });
@@ -188,12 +197,12 @@
       data = collect(form, type);
       if (!showErrors(form, validate(data, type))) return;
       if (type === 'reservation') {
-        const rows = ['start', 'end', 'bike', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone', 'deliveryZip', 'deliveryPref', 'deliveryCity', 'deliveryStreet', 'note']
+        const rows = ['start', 'end', 'bike', 'period', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone', 'deliveryZip', 'deliveryPref', 'deliveryCity', 'deliveryStreet', 'note']
           .filter(k => data[k])
           .map(k => `<div><dt>${LABELS[k]}</dt><dd></dd></div>`);
         const dl = $('[data-confirm]', form);
         dl.innerHTML = rows.join('');
-        const keys = ['start', 'end', 'bike', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone', 'deliveryZip', 'deliveryPref', 'deliveryCity', 'deliveryStreet', 'note'].filter(k => data[k]);
+        const keys = ['start', 'end', 'bike', 'period', 'quantity', 'accessory', 'name', 'kana', 'zip', 'pref', 'city', 'street', 'email', 'phone', 'deliveryZip', 'deliveryPref', 'deliveryCity', 'deliveryStreet', 'note'].filter(k => data[k]);
         $$('dd', dl).forEach((dd, i) => { dd.textContent = data[keys[i]]; });
         step(form, 'confirm');
       } else {

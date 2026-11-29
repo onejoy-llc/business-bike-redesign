@@ -114,16 +114,18 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function validateReservation(b, content) {
   const bikeNames = (content.bikes || []).map(x => x.name);
   const r = {
-    start: str(b.start, 40), end: str(b.end, 40), bike: str(b.bike, 80), quantity: str(b.quantity, 20), accessory: str(b.accessory, 20),
+    start: str(b.start, 40), end: str(b.end, 40), bike: str(b.bike, 80), period: str(b.period, 20), quantity: str(b.quantity, 20), accessory: str(b.accessory, 20),
     name: str(b.name, 100), kana: str(b.kana, 100), zip: str(b.zip, 10), pref: str(b.pref, 20), city: str(b.city, 100), street: str(b.street, 200),
     email: str(b.email, 200), phone: str(b.phone, 30),
     deliveryZip: str(b.deliveryZip, 10), deliveryPref: str(b.deliveryPref, 20), deliveryCity: str(b.deliveryCity, 100), deliveryStreet: str(b.deliveryStreet, 200),
     note: str(b.note, 2000)
   };
   const errors = {};
-  const req = { start: '貸出日', end: '返却日', bike: '車種', quantity: '台数', accessory: '付属品', name: 'お名前', kana: 'フリガナ', zip: '郵便番号', pref: '都道府県', city: '市区町村', street: '番地', email: 'メールアドレス', phone: '携帯電話番号' };
+  const req = { start: '貸出日', end: '返却日', bike: '車種', period: 'レンタル期間', quantity: '台数', accessory: '付属品', name: 'お名前', kana: 'フリガナ', zip: '郵便番号', pref: '都道府県', city: '市区町村', street: '番地', email: 'メールアドレス', phone: '携帯電話番号' };
   for (const [k, label] of Object.entries(req)) if (!r[k]) errors[k] = `${label}を入力してください`;
   if (r.bike && !bikeNames.includes(r.bike)) errors.bike = '車種を選択してください';
+  const periods = (content.reservation || {}).periods || [];
+  if (r.period && periods.length && !periods.includes(r.period)) errors.period = 'レンタル期間を選択してください';
   if (r.email && !EMAIL_RE.test(r.email)) errors.email = 'メールアドレスの形式をご確認ください';
   if (r.email && str(b.emailConfirm, 200) !== r.email) errors.emailConfirm = 'メールアドレスが一致しません';
   if (r.zip && !/^\d{3}-?\d{4}$/.test(r.zip)) errors.zip = '郵便番号は7桁の数字で入力してください';
@@ -133,7 +135,7 @@ function validateReservation(b, content) {
   return { r, errors };
 }
 function validateContact(b) {
-  const r = { name: str(b.name, 100), email: str(b.email, 200), subject: str(b.subject, 200), message: str(b.message, 5000) };
+  const r = { name: str(b.name, 100), email: str(b.email, 200), period: str(b.period, 20), subject: str(b.subject, 200), message: str(b.message, 5000) };
   const errors = {};
   if (!r.name) errors.name = 'お名前を入力してください';
   if (!EMAIL_RE.test(r.email)) errors.email = 'メールアドレスの形式をご確認ください';

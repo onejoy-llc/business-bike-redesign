@@ -514,6 +514,11 @@ exports.reservation = (c, q = {}) => {
             </label>`).join('')}</div>
             <p class="f__err" aria-live="polite"></p>
           </div>
+          <div class="f" data-field="period">
+            <p class="f__label">レンタル期間<em>必須</em></p>
+            <div class="seg seg--period">${(r.periods || []).map((v, i) => `<label><input type="radio" name="period" value="${esc(v)}"${i === 0 ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>
+            <p class="f__err" aria-live="polite"></p>
+          </div>
           <div class="f-row">
             <div class="f f--half" data-field="quantity">
               <p class="f__label">台数<em>必須</em></p>
@@ -628,6 +633,11 @@ exports.contact = c => {
           <legend><span>Form</span>お問い合わせフォーム</legend>
           ${field('お名前', 'name', text('name', 'autocomplete="name" required'), { req: true })}
           ${field('メールアドレス', 'email', '<input type="email" name="email" id="email" autocomplete="email" required>', { req: true })}
+          <div class="f" data-field="period">
+            <p class="f__label">レンタル期間<i>任意</i></p>
+            <div class="seg seg--period">${(((c.reservation || {}).periods) || []).map((v, i) => `<label><input type="radio" name="period" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('')}</div>
+            <p class="f__err" aria-live="polite"></p>
+          </div>
           ${field('題名', 'subject', text('subject'))}
           ${field('お問い合わせ内容', 'message', '<textarea name="message" id="message" rows="7" required></textarea>', { req: true })}
         </fieldset>
