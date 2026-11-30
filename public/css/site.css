@@ -831,3 +831,37 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
 .sum__price > div { padding: 6px 8px; margin: -6px 0 0 -8px; transition: background .2s; }
 .sum__price > div.is-on { background: #fdeaf5; }
 .sum__price > div.is-on dt { color: var(--red); font-weight: 700; }
+
+/* GOGOランプ：本体は光りっぱなし、文字（白フチ×紫）が不規則に点滅 */
+.lamp, .lamp--ft { animation: lamp-glow 2.3s ease-in-out infinite alternate; }
+.lamp--hero { animation: none; }
+.brand:hover .lamp, .lamp--hero:hover { animation: lamp-glow 2.3s ease-in-out infinite alternate; }
+.lamp__txt {
+  color: #6a12d8;
+  -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
+  letter-spacing: .03em; padding-right: 3px;
+  text-shadow: 0 0 6px rgba(140, 40, 255, .9), 0 0 14px rgba(120, 20, 230, .6);
+  animation: gogo-blink 5.9s steps(1, end) infinite;
+}
+.lamp--hero .lamp__txt { -webkit-text-stroke-width: 3px; animation-delay: -3.7s; }
+.lamp--ft .lamp__txt { animation-delay: -1.9s; }
+.brand:hover .lamp__txt, .lamp--hero:hover .lamp__txt { animation: gogo-blink-fast .45s steps(1, end) infinite; }
+@keyframes gogo-blink {
+  0%    { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
+  12%   { color: #f9c3e3; text-shadow: none; }
+  13.5% { color: #7d1cff; text-shadow: 0 0 8px rgba(160,60,255,1), 0 0 18px rgba(120,20,230,.8); }
+  15%   { color: #f9c3e3; text-shadow: none; }
+  17%   { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
+  41%   { color: #f9c3e3; text-shadow: none; }
+  44%   { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
+  66%   { color: #f9c3e3; text-shadow: none; }
+  67%   { color: #7d1cff; text-shadow: 0 0 8px rgba(160,60,255,1), 0 0 18px rgba(120,20,230,.8); }
+  68.5% { color: #f9c3e3; text-shadow: none; }
+  70%   { color: #7d1cff; text-shadow: 0 0 8px rgba(160,60,255,1), 0 0 18px rgba(120,20,230,.8); }
+  71.5% { color: #f9c3e3; text-shadow: none; }
+  74%   { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
+  90%   { color: #f9c3e3; text-shadow: none; }
+  91.5% { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
+}
+@keyframes gogo-blink-fast { 0% { color: #7d1cff; } 50% { color: #f9c3e3; text-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .lamp__txt { animation: none !important; } }

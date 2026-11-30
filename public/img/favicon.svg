@@ -2,5 +2,5 @@
   <defs><radialGradient id="g" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#ff8fd0"/><stop offset=".6" stop-color="#ff2d9e"/><stop offset="1" stop-color="#6b1080"/></radialGradient></defs>
   <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
   <rect x="5" y="5" width="54" height="54" rx="11" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-style="italic" font-size="36" fill="#fff">G!</text>
+  <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-style="italic" font-size="36" fill="#6a12d8" stroke="#fff" stroke-width="3" paint-order="stroke">G</text>
 </svg>
