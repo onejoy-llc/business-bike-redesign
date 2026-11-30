@@ -865,3 +865,52 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
 }
 @keyframes gogo-blink-fast { 0% { color: #7d1cff; } 50% { color: #f9c3e3; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .lamp__txt { animation: none !important; } }
+
+/* GOGOランプ：爆発（スターバースト）型 */
+.lamp, .lamp--ft, .lamp--hero {
+  --burst: polygon(59.9% 1.0%, 65.1% 19.6%, 77.8% 18.5%, 80.0% 30.1%, 96.0% 34.6%, 82.9% 48.0%, 89.2% 57.9%, 82.7% 66.3%, 87.5% 83.1%, 69.1% 78.8%, 63.7% 90.8%, 52.2% 84.9%, 40.6% 96.6%, 35.1% 80.0%, 22.9% 80.7%, 20.0% 69.9%, 2.6% 65.9%, 15.1% 52.2%, 6.9% 41.3%, 20.5% 35.3%, 15.2% 19.2%, 30.1% 20.0%, 36.8% 10.7%, 47.9% 15.6%);
+  width: 92px; height: 60px; padding: 0; border-radius: 0;
+  background: none; box-shadow: none;
+  animation: burst-glow 2.3s ease-in-out infinite alternate;
+}
+.lamp::before, .lamp::after {
+  content: ""; position: absolute; inset: 0; clip-path: var(--burst); border-radius: 0; height: auto;
+}
+.lamp::before { /* 黒い影（右下にずらす） */
+  left: 0; right: 0; top: 0; background: #1d1029; transform: translate(4px, 4px); z-index: -2;
+}
+.lamp::after { /* 本体：中心が明るいピンク→マゼンタ→紫 */
+  background: radial-gradient(closest-side, #ffe0f3 0%, #ff6cc4 30%, #e0168a 62%, #7a12a8 100%); z-index: -1;
+}
+.lamp__txt { transform: rotate(-9deg); font-size: 21px; position: relative; top: -1px; }
+.lamp--ft { width: 84px; height: 56px; }
+.lamp--ft .lamp__txt { font-size: 19px; }
+.lamp--hero { width: 190px; height: 124px; left: -40px; top: -40px; transform: rotate(-4deg); animation: burst-glow 2.3s ease-in-out infinite alternate; }
+.lamp--hero::before { transform: translate(7px, 7px); }
+.lamp--hero .lamp__txt { font-size: 40px; }
+.brand:hover .lamp, .lamp--hero:hover { animation: burst-glow 2.3s ease-in-out infinite alternate; }
+@keyframes burst-glow {
+  from { filter: drop-shadow(0 0 3px rgba(255, 45, 158, .35)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255, 45, 158, .8)); }
+}
+@media (max-width: 1000px) {
+  .brand .lamp { width: 80px; height: 52px; padding: 0; }
+  .brand .lamp__txt { font-size: 19px; }
+}
+@media (max-width: 680px) {
+  .brand .lamp { width: 72px; height: 48px; }
+  .brand .lamp__txt { font-size: 17px; }
+  .lamp--hero { width: 138px; height: 92px; left: -6px; top: -30px; }
+  .lamp--hero .lamp__txt { font-size: 30px; }
+  .lamp--ft { width: 76px; height: 50px; } .lamp--ft .lamp__txt { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .lamp, .lamp--hero, .lamp--ft { animation: none !important; } }
+.lamp__txt { font-size: 24px; }
+.lamp--ft .lamp__txt { font-size: 21px; }
+.lamp--hero .lamp__txt { font-size: 46px; }
+@media (max-width: 1000px) { .brand .lamp__txt { font-size: 21px; } }
+@media (max-width: 680px) {
+  .brand .lamp__txt { font-size: 19px; }
+  .lamp--hero .lamp__txt { font-size: 34px; }
+  .lamp--ft .lamp__txt { font-size: 19px; }
+}
