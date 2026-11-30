@@ -222,5 +222,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
   width: 74px; height: 48px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .lamp::before, .lamp::after { content: ""; position: absolute; inset: 0; left: 0; right: 0; top: 0; height: auto; border-radius: 0; clip-path: var(--burst); }
 .lamp::before { background: #1d1029; transform: translate(3px, 3px); z-index: -2; }
-.lamp::after { background: radial-gradient(closest-side, #ffe0f3 0%, #ff6cc4 30%, #e0168a 62%, #7a12a8 100%); z-index: -1; }
+.lamp::after { background: radial-gradient(closest-side, #e6e9ff 0%, #8a8dff 26%, #4b3df0 58%, #2a1a9e 100%); z-index: -1; }
 .lamp__txt { transform: rotate(-9deg); font-size: 19px; }
+.lamp__txt { color: #ff3fd2; -webkit-text-stroke: 1.8px #14081f; paint-order: stroke fill; text-shadow: 2px 2px 0 #14081f; animation: gogo-pink 4.7s steps(1, end) infinite; }
+@keyframes gogo-pink { 0%{color:#ff3fd2} 9%{color:#7c1268} 10.5%{color:#ff6ee0} 12%{color:#7c1268} 14%{color:#ff3fd2} 33%{color:#7c1268} 37%{color:#ff3fd2} 52%{color:#7c1268} 54%{color:#ff6ee0} 56%{color:#7c1268} 61%{color:#ff3fd2} 79%{color:#7c1268} 81%{color:#ff3fd2} 88%{color:#7c1268} 90%{color:#ff3fd2} }

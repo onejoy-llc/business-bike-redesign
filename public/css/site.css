@@ -864,7 +864,6 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
   91.5% { color: #6a12d8; text-shadow: 0 0 6px rgba(140,40,255,.9), 0 0 14px rgba(120,20,230,.6); }
 }
 @keyframes gogo-blink-fast { 0% { color: #7d1cff; } 50% { color: #f9c3e3; text-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .lamp__txt { animation: none !important; } }
 
 /* GOGOランプ：爆発（スターバースト）型 */
 .lamp, .lamp--ft, .lamp--hero {
@@ -913,4 +912,43 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
   .brand .lamp__txt { font-size: 19px; }
   .lamp--hero .lamp__txt { font-size: 34px; }
   .lamp--ft .lamp__txt { font-size: 19px; }
+}
+
+/* GOGO文字：参考画像の配色（ピンク×黒フチ×黒い立体影）で常時不規則に点滅 */
+.lamp__txt {
+  color: #ff3fd2;
+  -webkit-text-stroke: 2px #14081f; paint-order: stroke fill;
+  text-shadow: 2px 2px 0 #14081f;
+  animation: gogo-pink 4.7s steps(1, end) infinite;
+}
+.lamp--hero .lamp__txt { -webkit-text-stroke-width: 3px; text-shadow: 4px 4px 0 #14081f; animation-delay: -2.9s; }
+.lamp--ft .lamp__txt { animation-delay: -1.3s; }
+.brand:hover .lamp__txt, .lamp--hero:hover .lamp__txt { animation: gogo-pink-fast .4s steps(1, end) infinite; }
+@keyframes gogo-pink {
+  0%    { color: #ff3fd2; }
+  9%    { color: #7c1268; }
+  10.5% { color: #ff6ee0; }
+  12%   { color: #7c1268; }
+  14%   { color: #ff3fd2; }
+  33%   { color: #7c1268; }
+  37%   { color: #ff3fd2; }
+  52%   { color: #7c1268; }
+  53.5% { color: #ff6ee0; }
+  55%   { color: #7c1268; }
+  56.5% { color: #ff6ee0; }
+  58%   { color: #7c1268; }
+  61%   { color: #ff3fd2; }
+  79%   { color: #7c1268; }
+  80.5% { color: #ff3fd2; }
+  88%   { color: #7c1268; }
+  89%   { color: #ff6ee0; }
+  90%   { color: #7c1268; }
+  92%   { color: #ff3fd2; }
+}
+@keyframes gogo-pink-fast { 0% { color: #ff6ee0; } 50% { color: #7c1268; } }
+/* 本体を参考画像に近い青紫に（ピンク文字が映えるように） */
+.lamp::after { background: radial-gradient(closest-side, #e6e9ff 0%, #8a8dff 26%, #4b3df0 58%, #2a1a9e 100%); }
+@keyframes burst-glow {
+  from { filter: drop-shadow(0 0 3px rgba(110, 90, 255, .35)); }
+  to   { filter: drop-shadow(0 0 12px rgba(110, 90, 255, .8)); }
 }
