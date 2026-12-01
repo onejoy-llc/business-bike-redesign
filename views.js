@@ -216,7 +216,30 @@ exports.home = c => {
   const bikes = (c.bikes || []).filter(b => b.top !== false);
   const svc = (c.service || []).slice(0, 8);
   const body = `
-<section class="hero">
+<section class="hero${h.heroVideo ? ' hero--video' : ''}">
+  ${h.heroVideo ? `<div class="hero__stage">
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="${esc(h.heroPoster || '')}" aria-hidden="true" data-hero-video>
+      ${h.heroVideoSp ? `<source src="${esc(h.heroVideoSp)}" type="video/mp4" media="(max-width: 680px)">` : ''}
+      <source src="${esc(h.heroVideo)}" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__inner">
+      <div class="hero__txt">
+        <p class="hero__eyebrow">${esc(h.eyebrow)}</p>
+        <h1 class="hero__title">${lines.map((l, i) => `<span${i === lines.length - 1 ? ' class="em"' : ''}>${esc(l)}</span>`).join('')}</h1>
+        <p class="hero__lead">${br(h.heroLead)}</p>
+        <div class="hero__btns">
+          <a class="btn btn--red" href="/reservation/">ビジネスバイクを予約する${icon.arrow}</a>
+          <a class="btn btn--glass" href="/price/">料金表を見る</a>
+        </div>
+      </div>
+    </div>
+    <span class="lamp lamp--hero lamp--stage" aria-hidden="true"><span class="lamp__txt">GOGO</span></span>
+    <button type="button" class="hero__pause" data-hero-pause aria-label="背景動画を一時停止"><span></span></button>
+    <a class="hero__scroll" href="#lineup" aria-label="下へスクロール"><span>Scroll</span></a>
+  </div>
+  <div class="wrap">
+` : `
   <div class="wrap hero__grid">
     <div class="hero__txt">
       <p class="hero__eyebrow">${esc(h.eyebrow)}</p>
@@ -234,8 +257,8 @@ exports.home = c => {
       <span class="lamp lamp--hero" aria-hidden="true"><span class="lamp__txt">GOGO</span></span>
     </div>
   </div>
-  <div class="wrap">
-    <ul class="facts">${(h.facts || []).map(f => `<li><b>${esc(f.value)}</b><span>${esc(f.label)}</span></li>`).join('')}</ul>
+    <div class="wrap">
+`}    <ul class="facts">${(h.facts || []).map(f => `<li><b>${esc(f.value)}</b><span>${esc(f.label)}</span></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -243,7 +266,7 @@ exports.home = c => {
   <div class="wrap">
     ${secHead('01', 'Line up', h.lineupTitle, '<a class="more" href="/price/">料金表を見る' + icon.arrow + '</a>')}
     <ul class="cards">${bikes.map(bikeCard).join('')}</ul>
-    <p class="tax">表示料金はすべて税込です。日額は短期契約、月額は年間契約の料金です。</p>
+    <p class="tax">表示料金はすべて税込です。料金は1日・1週間・1ヶ月の3プランです。</p>
   </div>
 </section>
 

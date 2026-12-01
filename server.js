@@ -75,7 +75,7 @@ function tooMany(key, limit, windowMs) {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
-  '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
+  '.gif': 'image/gif', '.mp4': 'video/mp4', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
 };
 function send(res, status, body, type = 'text/html; charset=utf-8', extra = {}) {
   res.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', ...extra });
@@ -94,14 +94,23 @@ function readBody(req, limit = 12 * 1024 * 1024) {
     req.on('error', reject);
   });
 }
-function serveStatic(res, baseDir, rel, cache = 'public, max-age=3600') {
+function serveStatic(res, baseDir, rel, cache = 'public, max-age=3600', req = null) {
   const file = path.normalize(path.join(baseDir, rel));
   if (!file.startsWith(baseDir + path.sep)) return false;
   let stat;
   try { stat = fs.statSync(file); } catch { return false; }
   if (!stat.isFile()) return false;
   const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size, 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' });
+  const range = req && req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+  if (range) { // 動画の部分読み込み
+    let start = range[1] === '' ? stat.size - Number(range[2]) : Number(range[1]);
+    let end = range[1] === '' || range[2] === '' ? stat.size - 1 : Math.min(Number(range[2]), stat.size - 1);
+    if (!(start >= 0 && start <= end)) { res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` }); res.end(); return true; }
+    res.writeHead(206, { 'Content-Type': type, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${stat.size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' });
+    fs.createReadStream(file, { start, end }).pipe(res);
+    return true;
+  }
+  res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size, 'Accept-Ranges': 'bytes', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' });
   fs.createReadStream(file).pipe(res);
   return true;
 }
@@ -166,8 +175,8 @@ async function handle(req, res) {
   let p = decodeURIComponent(url.pathname);
 
   // 静的ファイル
-  if (/^\/(css|js|img|uploads)\//.test(p) && req.method === 'GET') {
-    if (serveStatic(res, PUBLIC, p.slice(1))) return;
+  if (/^\/(css|js|img|uploads|video)\//.test(p) && req.method === 'GET') {
+    if (serveStatic(res, PUBLIC, p.slice(1), undefined, req)) return;
     return send(res, 404, 'Not Found', MIME['.txt']);
   }
   if (p === '/favicon.ico') return send(res, 204, '');

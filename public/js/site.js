@@ -16,6 +16,21 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   }
 
+  // ---------- TOPの背景動画 ----------
+  const heroVideo = $('[data-hero-video]'), heroPause = $('[data-hero-pause]');
+  if (heroVideo) {
+    const setBtn = paused => {
+      if (!heroPause) return;
+      heroPause.classList.toggle('is-paused', paused);
+      heroPause.setAttribute('aria-label', paused ? '背景動画を再生' : '背景動画を一時停止');
+    };
+    // 動きを減らす設定の人には自動再生しない（最初のコマを表示）
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); setBtn(true); }
+    heroVideo.addEventListener('playing', () => { heroVideo.classList.add('is-ready'); setBtn(false); });
+    heroVideo.addEventListener('pause', () => setBtn(true));
+    if (heroPause) heroPause.addEventListener('click', () => { heroVideo.paused ? heroVideo.play() : heroVideo.pause(); });
+  }
+
   // ---------- ギャラリー ----------
   $$('[data-gallery]').forEach(g => {
     const main = $('.gallery__main img', g);

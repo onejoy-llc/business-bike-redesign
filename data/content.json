@@ -49,7 +49,10 @@
     ],
     "lineupTitle": "ビジネスバイクGOGO 取り扱いバイク一覧",
     "ctaTitle": "お見積りだけでも、お気軽にどうぞ。",
-    "ctaText": "お電話またはWeb予約フォームから承ります。"
+    "ctaText": "お電話またはWeb予約フォームから承ります。",
+    "heroVideo": "/video/hero.mp4",
+    "heroVideoSp": "/video/hero-sp.mp4",
+    "heroPoster": "/video/hero-poster.jpg"
   },
   "bikes": [
     {

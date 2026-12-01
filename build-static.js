@@ -27,7 +27,7 @@ function copyDir(src, dest) {
 // サイト内の絶対パス（/〜）を公開先のパスに合わせる
 function rewrite(html) {
   return html
-    .replace(/(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`)
+    .replace(/(href|src|action|poster)="\/(?!\/)/g, `$1="${BASE}/`)
     .replace(/data-src="\/(?!\/)/g, `data-src="${BASE}/`)
     .replace(/data-img="\/(?!\/)/g, `data-img="${BASE}/`)
     .replace('<body class="', `<body data-static="1" data-base="${BASE}" class="`)

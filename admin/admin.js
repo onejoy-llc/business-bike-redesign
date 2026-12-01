@@ -71,7 +71,9 @@
         T('home.eyebrow', '英字の小見出し'),
         A('home.heroTitle', '大見出し', { rows: 3, hint: '改行した位置で行が分かれます。最後の行が赤字になります。' }),
         A('home.heroLead', 'リード文', { rows: 3 }),
-        { t: 'gallery', key: 'home.heroImages', label: '写真（3枚）', max: 3, hint: '1枚目が大きく、2・3枚目が下に並びます。' }
+        T('home.heroVideo', '背景動画（PC用）', { hint: '例：/video/hero.mp4。空欄にすると下の写真3枚のレイアウトになります。' }),
+        G(2, [T('home.heroVideoSp', '背景動画（スマホ用・任意）', { hint: '例：/video/hero-sp.mp4' }), T('home.heroPoster', '動画の読み込み中に出す画像', { hint: '例：/video/hero-poster.jpg' })]),
+        { t: 'gallery', key: 'home.heroImages', label: '写真（3枚）', max: 3, hint: '背景動画が空欄のときに使います。1枚目が大きく、2・3枚目が下に並びます。' }
       ]),
       P('数字で見るポイント', [L('home.facts', '', [G(2, [T('value', '大きな文字'), T('label', '説明')])], { title: x => `${x.value}｜${x.label}`, make: () => ({ value: '', label: '' }), addLabel: '項目を追加' })]),
       P('見出し・お問い合わせ帯', [

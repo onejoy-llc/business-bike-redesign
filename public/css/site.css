@@ -952,3 +952,93 @@ input::placeholder, textarea::placeholder { color: #b3a9b9; }
   from { filter: drop-shadow(0 0 3px rgba(110, 90, 255, .35)); }
   to   { filter: drop-shadow(0 0 12px rgba(110, 90, 255, .8)); }
 }
+
+/* ==========================================================
+   TOP：背景動画ヒーロー
+   ========================================================== */
+.hero--video { padding: 0; }
+.hero__stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(560px, calc(100svh - var(--hd)), 880px);
+  display: flex; align-items: center; color: #fff;
+  background: #1d1029 url("../video/hero-poster.jpg") center / cover no-repeat;
+}
+.hero__video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 8s cubic-bezier(.2,.6,.2,1);
+}
+.hero__video.is-ready { opacity: 1; transform: scale(1); }
+.hero__shade { /* 文字を読みやすくする濃紫のグラデーション＋下端のピンクの光 */
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20,8,31,.9) 0%, rgba(29,16,41,.72) 34%, rgba(42,18,70,.28) 62%, rgba(29,16,41,0) 82%),
+    linear-gradient(0deg, rgba(20,8,31,.75) 0%, rgba(20,8,31,0) 32%),
+    radial-gradient(60% 50% at 0% 100%, rgba(224,22,138,.35), transparent 70%);
+}
+.hero__stage::after { /* 下端のライン */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--glow); z-index: 1;
+}
+.hero__inner { position: relative; width: 100%; padding-top: 64px; padding-bottom: 96px; }
+.hero--video .hero__txt { max-width: 640px; }
+.hero--video .hero__eyebrow { color: #ff8fd0; }
+.hero--video .hero__eyebrow::before { background: #ff8fd0; }
+.hero--video .hero__title { color: #fff; font-size: clamp(32px, 4.6vw, 64px); text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hero--video .hero__title .em { background: linear-gradient(100deg, #ff9ad6 0%, #ff3fb4 45%, #c78cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 14px rgba(255, 45, 158, .35)); }
+.hero--video .hero__lead { color: rgba(255,255,255,.86); }
+.btn--glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.7); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.btn--glass:hover { background: #fff; color: var(--ink); }
+.hero--video .btn--red { box-shadow: 0 10px 30px rgba(224, 22, 138, .35); }
+
+/* 演出：文字が順に浮かび上がる */
+.hero--video .hero__eyebrow, .hero--video .hero__title span, .hero--video .hero__lead, .hero--video .hero__btns { animation: hero-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero--video .hero__title span:nth-child(1) { animation-delay: .15s; }
+.hero--video .hero__title span:nth-child(2) { animation-delay: .27s; }
+.hero--video .hero__title span:nth-child(3) { animation-delay: .39s; }
+.hero--video .hero__lead { animation-delay: .55s; }
+.hero--video .hero__btns { animation-delay: .7s; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* GOGOの爆発マークは右下にステッカー風に */
+.lamp--stage { position: absolute; left: auto; top: auto; right: 6%; bottom: 13%; z-index: 2; transform: rotate(-6deg); width: 200px; height: 130px; }
+.lamp--stage::before { background: #0b0412; }
+
+/* 一時停止ボタン・スクロール表示 */
+.hero__pause {
+  position: absolute; left: 24px; bottom: 24px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.6); background: rgba(20,8,31,.35); cursor: pointer; display: grid; place-items: center;
+}
+.hero__pause span { width: 10px; height: 12px; border-left: 3px solid #fff; border-right: 3px solid #fff; }
+.hero__pause.is-paused span { width: 0; height: 0; border: 0; border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.hero__pause:hover { background: rgba(20,8,31,.7); }
+.hero__scroll {
+  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2; color: rgba(255,255,255,.8); text-decoration: none;
+  font-family: var(--num); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero__scroll::after { content: ""; width: 1px; height: 40px; background: linear-gradient(#fff, transparent); animation: scroll-line 2s ease-in-out infinite; transform-origin: top; }
+@keyframes scroll-line { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.hero--video .facts { margin-top: 0; }
+
+@media (max-width: 1000px) {
+  .hero__shade { background: linear-gradient(90deg, rgba(20,8,31,.88) 0%, rgba(29,16,41,.6) 55%, rgba(29,16,41,.2) 100%), linear-gradient(0deg, rgba(20,8,31,.8) 0%, rgba(20,8,31,0) 40%); }
+  .lamp--stage { width: 160px; height: 104px; right: 4%; bottom: 12%; }
+  .lamp--stage .lamp__txt { font-size: 38px; }
+}
+@media (max-width: 680px) {
+  .hero__stage { min-height: calc(100svh - var(--hd) - 60px); align-items: flex-end; }
+  .hero__shade { background: linear-gradient(0deg, rgba(20,8,31,.95) 0%, rgba(20,8,31,.75) 45%, rgba(29,16,41,.15) 80%, rgba(29,16,41,.35) 100%); }
+  .hero__inner { padding-top: 40px; padding-bottom: 76px; }
+  .hero--video .hero__title { font-size: clamp(28px, 8.4vw, 36px); }
+  .hero--video .hero__lead { font-size: 14px; }
+  .lamp--stage { width: 124px; height: 82px; right: 12px; top: 18px; bottom: auto; }
+  .lamp--stage .lamp__txt { font-size: 29px; }
+  .hero__pause { left: auto; right: 14px; bottom: 16px; width: 36px; height: 36px; }
+  .hero__scroll { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--video .hero__eyebrow, .hero--video .hero__title span, .hero--video .hero__lead, .hero--video .hero__btns { animation: none; }
+  .hero__video { transition: none; transform: none; }
+  .hero__scroll::after { animation: none; }
+}
+.hero--video .hero__txt { max-width: 780px; }
+.hero--video .hero__title { font-size: clamp(32px, 4.3vw, 60px); }
+@media (max-width: 680px) { .hero--video .hero__title { font-size: clamp(26px, 7.6vw, 34px); } }
