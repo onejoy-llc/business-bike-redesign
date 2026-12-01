@@ -234,7 +234,6 @@ exports.home = c => {
         </div>
       </div>
     </div>
-    <span class="lamp lamp--hero lamp--stage" aria-hidden="true"><span class="lamp__txt">GOGO</span></span>
     <button type="button" class="hero__pause" data-hero-pause aria-label="背景動画を一時停止"><span></span></button>
     <a class="hero__scroll" href="#lineup" aria-label="下へスクロール"><span>Scroll</span></a>
   </div>
